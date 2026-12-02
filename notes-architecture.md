@@ -181,6 +181,7 @@ src/
 │   │       ├── stat.component.spec.ts
 │   │       └── stat.component.ts
 │   ├── models/
+│   │   ├── olympic-statistics.model.ts
 │   │   ├── olympic.model.ts
 │   │   └── participation.model.ts
 │   ├── pages/
@@ -271,6 +272,8 @@ flowchart TD
     - **components/stat/** : Affiche un libellé et une valeur, remplace les cinq blocs identiques des deux pages. 
 
 - **models/**
+    - **models/olympic-statistics.model.ts** : Permettra de créer les interfaces qui décriront les objets objets OlympicStatistics et CountryStatistics après les calculs dans le service.
+
     - **models/olympic.model.ts** : Permettra de créer l'interface qui décrit les propriétés d’un pays (`country`, `participations`) et permettra de remplacer les `any`.
 
     - **models/participation.model.ts** : Permettra de créer l'interface qui décrit celles d’une participation (`year`, `medalsCount`, `athleteCount`).

@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, catchError, switchMap } from 'rxjs';
 import { CountryStatistics } from '../../models/olympic-statistics.model';
 import { OlympicService, OlympicServiceError } from '../../services/olympic.service';
+import { Stat } from 'src/app/models/stat.model';
 
 @Component({
   selector: 'app-country',
@@ -13,6 +14,7 @@ import { OlympicService, OlympicServiceError } from '../../services/olympic.serv
 })
 export class CountryComponent implements OnInit {
   public statistics: CountryStatistics | null = null;
+  public stats: Stat[] = [];
   public error: string | null = null;
 
   private readonly destroyRef = inject(DestroyRef);
@@ -50,6 +52,10 @@ export class CountryComponent implements OnInit {
     ).subscribe({
       next: (statistics) => {
         this.statistics = statistics;
+        this.stats = [
+          { label: 'Number of Athletes', value: statistics.totalAthletes },
+          { label: 'Number of Medals', value: statistics.totalMedals }
+        ]
       }
     });
   }

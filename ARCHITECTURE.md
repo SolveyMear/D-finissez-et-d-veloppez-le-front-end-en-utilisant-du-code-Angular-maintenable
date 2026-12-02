@@ -67,6 +67,8 @@ Ces types permettent de vérifier la structure des données et d'éviter le reco
 4. calcule les statistiques du tableau de bord et d'un pays ;
 5. signale les données vides et les pays inconnus avec des erreurs identifiables.
 
+Ses deux méthodes publiques sont `getOlympicStatistics()` pour les totaux et les médailles par pays, et `getCountryStatistics(countryName)` pour les statistiques d'un pays. Le service fournit les données calculées; les pages les transmettent aux composants d'affichage, tandis que les composants de graphique créent eux-mêmes les instances Chart.js.
+
 Les pages consomment les résultats du service et restent indépendantes de la façon dont les données sont récupérées.
 
 ## Évolution vers un back-end

@@ -1,0 +1,9 @@
+ <h2 class="center"><span>{{ title }}</span></h2>
+
+<section class="split" aria-label="Olympic statistics">
+    <app-stat 
+        *ngFor="let stat of stats"
+        [label]="stat.label"
+        [value]="stat.value">
+    </app-stat>
+</section>

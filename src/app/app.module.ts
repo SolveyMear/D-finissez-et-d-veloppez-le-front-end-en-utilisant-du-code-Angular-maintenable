@@ -10,6 +10,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { LineChartComponent } from './components/line-chart/line-chart.component';
 import { PieChartComponent } from './components/pie-chart/pie-chart.component';
 import { StatComponent } from './components/stat/stat.component';
+import { PageHeaderComponent } from './components/page-header/page-header.component';
 
 @NgModule({
   declarations: [AppComponent, HomeComponent, NotFoundComponent, CountryComponent],
@@ -19,7 +20,8 @@ import { StatComponent } from './components/stat/stat.component';
     HeaderComponent,
     LineChartComponent,
     PieChartComponent,
-    StatComponent
+    StatComponent,
+    PageHeaderComponent
   ],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent],

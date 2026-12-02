@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
+import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 import { PieChartComponent } from '../../components/pie-chart/pie-chart.component';
-import { StatComponent } from '../../components/stat/stat.component';
 import { OlympicStatistics } from '../../models/olympic-statistics.model';
 import { OlympicService } from '../../services/olympic.service';
 import { HomeComponent } from './home.component';
@@ -24,7 +24,7 @@ describe('HomeComponent', () => {
     } satisfies OlympicStatistics));
 
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule, PieChartComponent, StatComponent],
+      imports: [RouterTestingModule, PageHeaderComponent, PieChartComponent],
       declarations: [HomeComponent],
       providers: [{ provide: OlympicService, useValue: olympicService }]
     }).compileComponents();
@@ -36,8 +36,19 @@ describe('HomeComponent', () => {
 
   it('should create and display the service results', () => {
     expect(component).toBeTruthy();
-    expect(fixture.nativeElement.textContent).toContain('Number of countries');
-    expect(fixture.nativeElement.textContent).toContain('Number of Olympic Games');
+    expect(fixture.nativeElement.querySelector('app-page-header h2')?.textContent)
+      .toContain('Medals per Country');
+
+    const displayedStats = Array.from(
+      fixture.nativeElement.querySelectorAll('app-page-header app-stat') as NodeListOf<HTMLElement>
+    ).map((stat) => Array.from(stat.querySelectorAll('p'))
+      .map((paragraph) => paragraph.textContent?.trim())
+      .join(' '));
+
+    expect(displayedStats).toEqual([
+      'Number of countries 1',
+      'Number of Olympic Games 3'
+    ]);
     expect(fixture.nativeElement.querySelector('.country-navigation a')?.textContent).toContain('Italy');
   });
 });

@@ -1,14 +1,9 @@
 <main>
-  <h2 class="center"><span>{{ titlePage }}</span></h2>
-
   <p *ngIf="error" role="alert">{{ error }}</p>
 
   <ng-container *ngIf="statistics as data">
-    <section class="split" aria-label="Olympic statistics">
-      <app-stat label="Number of countries" [value]="data.totalCountries"></app-stat>
-      <app-stat label="Number of Olympic Games" [value]="data.totalOlympicGames"></app-stat>
-    </section>
-
+    <app-page-header [title]="titlePage" [stats]="stats"></app-page-header>
+    
     <app-pie-chart
       [countries]="data.countries"
       [medals]="data.medalsByCountry"

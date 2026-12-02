@@ -11,9 +11,10 @@ import { CountryComponent } from './country.component';
 describe('CountryComponent', () => {
   let component: CountryComponent;
   let fixture: ComponentFixture<CountryComponent>;
+  let olympicService: jasmine.SpyObj<OlympicService>;
 
   beforeEach(async () => {
-    const olympicService = jasmine.createSpyObj<OlympicService>(
+    olympicService = jasmine.createSpyObj<OlympicService>(
       'OlympicService',
       ['getCountryStatistics']
     );
@@ -45,7 +46,22 @@ describe('CountryComponent', () => {
 
   it('should create and display the selected country statistics', () => {
     expect(component).toBeTruthy();
+
+    // Le paramètre de route doit être transmis au service pour récupérer le bon pays.
+    expect(olympicService.getCountryStatistics).toHaveBeenCalledWith('Italy');
+
+    // Les trois statistiques calculées par le service doivent apparaître dans les composants app-stat.
+    const displayedStats = Array.from(
+      fixture.nativeElement.querySelectorAll('app-stat') as NodeListOf<HTMLElement>
+    ).map((stat) => Array.from(stat.querySelectorAll('p'))
+      .map((paragraph) => paragraph.textContent?.trim())
+      .join(' '));
+
     expect(fixture.nativeElement.textContent).toContain('Italy');
-    expect(fixture.nativeElement.textContent).toContain('Total number of medals');
+    expect(displayedStats).toEqual([
+      'Number of entries 3',
+      'Total number of medals 96',
+      'Total number of athletes 1128'
+    ]);
   });
 });
