@@ -1,9 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { LineChartComponent } from '../../components/line-chart/line-chart.component';
-import { StatComponent } from '../../components/stat/stat.component';
+import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 import { CountryStatistics } from '../../models/olympic-statistics.model';
 import { OlympicService } from '../../services/olympic.service';
 import { CountryComponent } from './country.component';
@@ -28,7 +29,7 @@ describe('CountryComponent', () => {
     } satisfies CountryStatistics));
 
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule, LineChartComponent, StatComponent],
+      imports: [CommonModule, RouterTestingModule, LineChartComponent, PageHeaderComponent],
       declarations: [CountryComponent],
       providers: [
         { provide: OlympicService, useValue: olympicService },

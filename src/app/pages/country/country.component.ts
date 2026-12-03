@@ -53,8 +53,9 @@ export class CountryComponent implements OnInit {
       next: (statistics) => {
         this.statistics = statistics;
         this.stats = [
-          { label: 'Number of Athletes', value: statistics.totalAthletes },
-          { label: 'Number of Medals', value: statistics.totalMedals }
+          { label: 'Number of entries', value: statistics.totalEntries },
+          { label: 'Total number of medals', value: statistics.totalMedals },
+          { label: 'Total number of athletes', value: statistics.totalAthletes }
         ]
       }
     });
