@@ -8,8 +8,9 @@ Cette application Angular présente les statistiques des Jeux Olympiques à part
 src/
 ├── app/
 │   ├── components/
-│   │   ├── header/       # En-tête partagé
+│   │   ├── header/       # En-tête partagé de l'appli
 │   │   ├── line-chart/   # Graphique des médailles d'un pays par édition
+│   │   ├── page-header/  # En-tête personalisé des pages
 │   │   ├── pie-chart/    # Répartition des médailles par pays
 │   │   └── stat/         # Affichage réutilisable d'un libellé et d'une valeur
 │   ├── models/           # Interfaces des données et des statistiques
@@ -53,7 +54,7 @@ Les interfaces de `models/` décrivent les données échangées :
 
 - `Olympic` décrit un pays et ses participations ;
 - `Participation` décrit une édition olympique à laquelle le pays a participé ;
-- `OlympicStatistics` et `CountryStatistics` décrivent les résultats calculés que les pages affichent.
+- `OlympicStatistics` et `CountryStatistics` décrivent les résultats calculés par le service et qui affichées par les pages.
 
 Ces types permettent de vérifier la structure des données et d'éviter le recours à `any`.
 

@@ -170,6 +170,11 @@ src/
 │   │   │   ├── line-chart.component.scss
 │   │   │   ├── line-chart.component.spec.ts
 │   │   │   └── line-chart.component.ts
+│   │   ├── page-header/
+│   │   │   ├── page-header.component.html
+│   │   │   ├── page-header.component.scss
+│   │   │   ├── page-header.component.spec.ts
+│   │   │   └── page-header.component.ts
 │   │   ├── pie-chart/
 │   │   │   ├── pie-chart.component.html
 │   │   │   ├── pie-chart.component.scss
@@ -258,7 +263,8 @@ flowchart TD
     - **components/header/** : 
         - Pour créer un composant header réutilisable dans toutes les pages du site, à placer dans `app.component.html` au dessus de `<router-outlet></router-outlet>`. 
         - Il affiche le nom de l’appli (« Olympic Games App »), aujourd’hui présent seulement dans home.
-
+    - **components/page-header/** : 
+        - Affiche le titre de le titre de la page: donc le nom du pays et les statistiques.
     - **components/pie-chart/** : 
         - Affiche le camembert des médailles par pays (page `home`).
         - Crée le graphique quand son `<canvas>` existe (`ngAfterViewInit`) et le détruit quand on quitte la page (`ngOnDestroy`). Règle la duplication, la fuite mémoire et la dépendance au timing du canvas.

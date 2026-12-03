@@ -18,11 +18,11 @@ export class CountryComponent implements OnInit {
   public error: string | null = null;
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly olympicService = inject(OlympicService);
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly router: Router,
-    private readonly olympicService: OlympicService
+    private readonly router: Router
   ) { }
 
   ngOnInit(): void {
