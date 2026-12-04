@@ -1,15 +1,14 @@
 :host {
   display: block;
-  width: 50%;
-  margin: 0 auto;
-}
-
-canvas {
   width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
-@media screen and (max-width: 1000px) {
-  :host {
-    width: 100%;
-  }
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: clamp(240px, 60vw, 420px);
 }

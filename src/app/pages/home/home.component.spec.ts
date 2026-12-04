@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 import { PieChartComponent } from '../../components/pie-chart/pie-chart.component';
 import { OlympicStatistics } from '../../models/olympic-statistics.model';
-import { OlympicService } from '../../services/olympic.service';
+import { OlympicService, OlympicServiceError } from '../../services/olympic.service';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
   let fixture: ComponentFixture<HomeComponent>;
+  let olympicService: jasmine.SpyObj<OlympicService>;
 
   beforeEach(async () => {
-    const olympicService = jasmine.createSpyObj<OlympicService>(
+    olympicService = jasmine.createSpyObj<OlympicService>(
       'OlympicService',
       ['getOlympicStatistics']
     );
@@ -28,13 +29,13 @@ describe('HomeComponent', () => {
       declarations: [HomeComponent],
       providers: [{ provide: OlympicService, useValue: olympicService }]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create and display the service results', () => {
+    fixture = TestBed.createComponent(HomeComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
     expect(component).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-page-header h2')?.textContent)
       .toContain('Medals per Country');
@@ -50,5 +51,19 @@ describe('HomeComponent', () => {
       'Number of Olympic Games 3'
     ]);
     expect(fixture.nativeElement.querySelector('.country-navigation a')?.textContent).toContain('Italy');
+  });
+
+  it('should display a friendly message when loading fails because of a network error', () => {
+    olympicService.getOlympicStatistics.and.returnValue(
+      throwError(() => new OlympicServiceError('network', 'Technical network error'))
+    );
+
+    fixture = TestBed.createComponent(HomeComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const alert = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
+    expect(alert.textContent).toContain('Connexion impossible');
+    expect(alert.textContent).not.toContain('Technical network error');
   });
 });

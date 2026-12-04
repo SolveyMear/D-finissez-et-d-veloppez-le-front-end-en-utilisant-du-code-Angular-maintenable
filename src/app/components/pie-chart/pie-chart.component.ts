@@ -44,7 +44,7 @@ export class PieChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         }]
       },
       options: {
-        aspectRatio: 2.5,
+        aspectRatio: 1,
         onClick: (event, elements) => {
           const index = elements[0]?.index;
           const country = index === undefined ? undefined : this.countries[index];

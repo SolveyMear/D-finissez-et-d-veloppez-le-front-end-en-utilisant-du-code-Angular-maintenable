@@ -1,10 +1,13 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, catchError, switchMap } from 'rxjs';
 import { CountryStatistics } from '../../models/olympic-statistics.model';
-import { OlympicService, OlympicServiceError } from '../../services/olympic.service';
+import {
+  getUserFriendlyOlympicErrorMessage,
+  OlympicService,
+  OlympicServiceError
+} from '../../services/olympic.service';
 import { Stat } from 'src/app/models/stat.model';
 
 @Component({
@@ -42,7 +45,7 @@ export class CountryComponent implements OnInit {
             if (error instanceof OlympicServiceError && error.kind === 'country-not-found') {
               this.router.navigate(['/not-found']);
             } else {
-              this.error = this.getErrorMessage(error);
+              this.error = getUserFriendlyOlympicErrorMessage(error);
             }
             return EMPTY;
           })
@@ -58,12 +61,5 @@ export class CountryComponent implements OnInit {
         ]
       }
     });
-  }
-
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof OlympicServiceError || error instanceof HttpErrorResponse) {
-      return error.message;
-    }
-    return 'Unable to load Olympic data. Please try again later.';
   }
 }

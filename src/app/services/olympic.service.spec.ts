@@ -74,6 +74,44 @@ describe('OlympicService', () => {
     expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'empty-data' }));
   });
 
+  it('should report a missing dataset', () => {
+    let receivedError: unknown;
+    service.getOlympicStatistics().subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    httpTestingController.expectOne('./assets/mock/olympic.json').flush(null);
+
+    expect(receivedError instanceof OlympicServiceError).toBeTrue();
+    expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'empty-data' }));
+  });
+
+  it('should classify a network failure', () => {
+    let receivedError: unknown;
+    service.getOlympicStatistics().subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    const request = httpTestingController.expectOne('./assets/mock/olympic.json');
+    request.error(new ProgressEvent('error'));
+
+    expect(receivedError instanceof OlympicServiceError).toBeTrue();
+    expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'network' }));
+  });
+
+  it('should classify an HTTP error response', () => {
+    let receivedError: unknown;
+    service.getOlympicStatistics().subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    const request = httpTestingController.expectOne('./assets/mock/olympic.json');
+    request.flush('Server error', { status: 500, statusText: 'Server Error' });
+
+    expect(receivedError instanceof OlympicServiceError).toBeTrue();
+    expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'server' }));
+  });
+
   function getOlympics(): Olympic[] {
     return [
       {

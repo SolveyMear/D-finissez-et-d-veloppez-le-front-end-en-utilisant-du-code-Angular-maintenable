@@ -37,6 +37,13 @@
     }
 }
 
+.chart-date-label {
+    margin: 0 0 24px;
+    color: gray;
+    font-size: 1.75rem;
+    text-align: center;
+}
+
 @media screen and (max-width: 1000px) {
     .container {
         width: 100%;

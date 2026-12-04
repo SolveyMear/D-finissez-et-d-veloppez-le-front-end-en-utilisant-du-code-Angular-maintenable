@@ -11,7 +11,7 @@
     </app-pie-chart>
 
     <nav class="country-navigation" aria-label="View country statistics">
-      <h3>View statistics by country</h3>
+      <p class="country-navigation-title">View statistics by country</p>
       <ul>
         <li *ngFor="let country of data.countries">
           <a [routerLink]="['/country', country]">{{ country }}</a>

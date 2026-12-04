@@ -1,0 +1,57 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Inspect Git state and history",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"git status --short & git log --graph --oneline --decorate -12 & git branch -vv & git diff --stat"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "Inspect commit details",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"git show --stat --oneline --decorate 35d621e & git show -s --format=fuller 35d621e & git show --stat --oneline 0222f07 & git show -s --format=fuller 0222f07 & git status --short"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "Read commit graph",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"log",
+				"--graph",
+				"--oneline",
+				"--decorate",
+				"--all",
+				"-10"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "Inspect branches",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"branch",
+				"-avv"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		}
+	]
+}

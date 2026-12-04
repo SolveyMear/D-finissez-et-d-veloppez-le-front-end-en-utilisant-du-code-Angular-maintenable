@@ -1,7 +1,14 @@
 :host {
   display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
-canvas {
+.chart-container {
+  position: relative;
   width: 100%;
+  aspect-ratio: 1 / 1;
 }

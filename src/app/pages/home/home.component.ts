@@ -1,8 +1,10 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { OlympicStatistics } from '../../models/olympic-statistics.model';
-import { OlympicService, OlympicServiceError } from '../../services/olympic.service';
+import {
+  getUserFriendlyOlympicErrorMessage,
+  OlympicService
+} from '../../services/olympic.service';
 import { Stat } from 'src/app/models/stat.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -36,19 +38,12 @@ export class HomeComponent implements OnInit {
         ];
       },
       error: (error: unknown) => {
-        this.error = this.getErrorMessage(error);
+        this.error = getUserFriendlyOlympicErrorMessage(error);
       }
     });
   }
 
   navigateToCountry(country: string): void {
     this.router.navigate(['/country', country]);
-  }
-
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof OlympicServiceError || error instanceof HttpErrorResponse) {
-      return error.message;
-    }
-    return 'Unable to load Olympic data. Please try again later.';
   }
 }

@@ -1,10 +1,14 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, map, shareReplay } from 'rxjs';
+import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
 import { CountryStatistics, OlympicStatistics } from '../models/olympic-statistics.model';
 import { Olympic } from '../models/olympic.model';
 
-export type OlympicServiceErrorKind = 'empty-data' | 'country-not-found';
+export type OlympicServiceErrorKind =
+  | 'empty-data'
+  | 'country-not-found'
+  | 'network'
+  | 'server';
 
 export class OlympicServiceError extends Error {
   constructor(
@@ -13,6 +17,28 @@ export class OlympicServiceError extends Error {
   ) {
     super(message);
     this.name = 'OlympicServiceError';
+  }
+}
+
+export function getUserFriendlyOlympicErrorMessage(error: unknown): string {
+  const unexpectedErrorMessage =
+    'Une erreur inattendue est survenue. Veuillez réessayer plus tard.';
+
+  if (!(error instanceof OlympicServiceError)) {
+    return unexpectedErrorMessage;
+  }
+
+  switch (error.kind) {
+    case 'network':
+      return 'Connexion impossible. Vérifiez votre connexion et réessayez.';
+    case 'server':
+      return 'Les statistiques sont temporairement indisponibles.';
+    case 'empty-data':
+      return 'Aucune donnée olympique n’est disponible pour le moment.';
+    case 'country-not-found':
+      return 'Ce pays est introuvable.';
+    default:
+      return unexpectedErrorMessage;
   }
 }
 
@@ -25,8 +51,19 @@ export class OlympicService {
 
   constructor(private readonly http: HttpClient) {
     this.olympics$ = this.http.get<Olympic[]>(this.olympicUrl).pipe(
+      catchError((error: unknown) => {
+        if (error instanceof HttpErrorResponse) {
+          const kind = error.status === 0 ? 'network' : 'server';
+
+          return throwError(() =>
+            new OlympicServiceError(kind, 'Failed to fetch Olympic data.')
+          );
+        }
+
+        return throwError(() => error);
+      }),
       map((olympics) => {
-        if (olympics.length === 0) {
+        if (!Array.isArray(olympics) || olympics.length === 0) {
           throw new OlympicServiceError('empty-data', 'No Olympic data is available.');
         }
         return olympics;
