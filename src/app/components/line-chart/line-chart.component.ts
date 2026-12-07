@@ -44,7 +44,8 @@ export class LineChartComponent implements AfterViewInit, OnChanges, OnDestroy {
         }]
       },
       options: {
-        aspectRatio: 2.5,
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: {
           title: {
             display: true,

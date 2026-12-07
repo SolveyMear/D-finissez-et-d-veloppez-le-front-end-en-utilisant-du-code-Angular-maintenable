@@ -10,13 +10,5 @@
       (countrySelected)="navigateToCountry($event)">
     </app-pie-chart>
 
-    <nav class="country-navigation" aria-label="View country statistics">
-      <h3>View statistics by country</h3>
-      <ul>
-        <li *ngFor="let country of data.countries">
-          <a [routerLink]="['/country', country]">{{ country }}</a>
-        </li>
-      </ul>
-    </nav>
   </ng-container>
 </main>
