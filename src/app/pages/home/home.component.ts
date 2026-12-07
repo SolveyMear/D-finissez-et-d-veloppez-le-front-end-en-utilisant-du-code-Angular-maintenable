@@ -9,7 +9,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements OnInit {
   public readonly titlePage = 'Medals per Country';
@@ -46,9 +45,8 @@ export class HomeComponent implements OnInit {
   }
 
   private getErrorMessage(error: unknown): string {
-    if (error instanceof OlympicServiceError || error instanceof HttpErrorResponse) {
-      return error.message;
-    }
-    return 'Unable to load Olympic data. Please try again later.';
+    return error instanceof OlympicServiceError
+      ? error.message
+      : 'Unable to load Olympic data. Please try again later.';
   }
 }

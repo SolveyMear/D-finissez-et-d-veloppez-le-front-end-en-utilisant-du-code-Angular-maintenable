@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { PageHeaderComponent } from '../../components/page-header/page-header.component';
@@ -34,7 +36,7 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create and display the service results', () => {
+  it('should display the service results and navigate when a country is selected', () => {
     expect(component).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-page-header h2')?.textContent)
       .toContain('Medals per Country');
@@ -49,6 +51,14 @@ describe('HomeComponent', () => {
       'Number of countries 1',
       'Number of Olympic Games 3'
     ]);
-    expect(fixture.nativeElement.querySelector('.country-navigation a')?.textContent).toContain('Italy');
+
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigate');
+    const pieChart = fixture.debugElement.query(By.directive(PieChartComponent))
+      .componentInstance as PieChartComponent;
+
+    pieChart.countrySelected.emit('Italy');
+
+    expect(navigate).toHaveBeenCalledWith(['/country', 'Italy']);
   });
 });

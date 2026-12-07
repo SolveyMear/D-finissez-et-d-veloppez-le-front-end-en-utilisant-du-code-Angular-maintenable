@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, map, shareReplay } from 'rxjs';
+import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
 import { CountryStatistics, OlympicStatistics } from '../models/olympic-statistics.model';
 import { Olympic } from '../models/olympic.model';
 
-export type OlympicServiceErrorKind = 'empty-data' | 'country-not-found';
+export type OlympicServiceErrorKind = 'empty-data' | 'country-not-found' | 'network-error';
 
 export class OlympicServiceError extends Error {
   constructor(
@@ -26,10 +26,19 @@ export class OlympicService {
   constructor(private readonly http: HttpClient) {
     this.olympics$ = this.http.get<Olympic[]>(this.olympicUrl).pipe(
       map((olympics) => {
-        if (olympics.length === 0) {
+        if (!Array.isArray(olympics) || olympics.length === 0) {
           throw new OlympicServiceError('empty-data', 'No Olympic data is available.');
         }
         return olympics;
+      }),
+      catchError((error: unknown) => {
+        if (error instanceof OlympicServiceError) {
+          return throwError(() => error);
+        }
+        return throwError(() => new OlympicServiceError(
+          'network-error',
+          'Unable to load Olympic data. Please try again later.'
+        ));
       }),
       shareReplay({ bufferSize: 1, refCount: false })
     );

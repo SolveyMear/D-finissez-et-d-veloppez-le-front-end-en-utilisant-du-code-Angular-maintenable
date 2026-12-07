@@ -1,29 +1,88 @@
-# OlympicGamesStarter
+# Olympic Games App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.6.
+Application Angular de consultation des statistiques des Jeux Olympiques. Les données sont chargées depuis un fichier JSON local et présentées sous forme de tableau de bord et de fiches par pays.
 
-Don't forget to install your node_modules before starting (`npm install`).
+## Sommaire
 
-## Development server
+- [Fonctionnalités](#fonctionnalités)
+- [Prérequis](#prérequis)
+- [Installation et lancement](#installation-et-lancement)
+- [Tests et production](#tests-et-production)
+- [Structure du projet](#structure-du-projet)
+- [Captures d'écran](#captures-décran)
+- [Documentation complémentaire](#documentation-complémentaire)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Fonctionnalités
 
-## Build
+- Tableau de bord avec le nombre de pays, le nombre d'éditions et un graphique des médailles par pays.
+- Navigation vers une fiche pays avec ses statistiques et son évolution par édition.
+- Page dédiée aux routes inconnues et redirection vers cette page lorsqu'un pays n'existe pas.
+- Messages visibles lorsque le chargement des données échoue.
+- Mise en page adaptée aux écrans desktop et mobiles.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Prérequis
 
-## Where to start
+- Node.js 18.19.1 ou supérieur dans la branche 18, ou Node.js 20.11.1 ou supérieur.
+- npm (fourni avec Node.js).
+- Firefox ou Google Chrome/Chromium pour exécuter les tests unitaires avec Karma.
 
-As you can see, an architecture has already been defined for the project. It is just a suggestion, you can choose to use your own. The predefined architecture includes (in addition to the default angular architecture) the following:
+Angular CLI est inclus dans les dépendances du projet : il n'est pas nécessaire de l'installer globalement.
 
-- `components` folder: contains every reusable components
-- `pages` folder: contains components used for routing
-- `core` folder: contains the business logic (`services` and `models` folders)
+## Installation et lancement
 
-I suggest you to start by understanding this starter code. Pay an extra attention to the `app-routing.module.ts` and the `olympic.service.ts`.
+Depuis la racine du dépôt :
 
-Once mastered, you should continue by creating the typescript interfaces inside the `models` folder. As you can see I already created two files corresponding to the data included inside the `olympic.json`. With your interfaces, improve the code by replacing every `any` by the corresponding interface.
+```bash
+npm install
+npm start
+```
 
-You're now ready to implement the requested features.
+Ouvrir ensuite [http://localhost:4200](http://localhost:4200). Le serveur de développement recharge l'application après les modifications de fichiers.
 
-Good luck!
+## Tests et production
+
+Lancer les tests unitaires :
+
+```bash
+npm test
+```
+
+En local, Karma détecte Firefox via `FIREFOX_BIN`, les chemins Windows standards ou le `PATH` et le privilégie s'il est installé. Sinon, il utilise ChromeHeadless. En intégration continue (`CI` défini), ChromeHeadless est utilisé par défaut. Pour forcer le navigateur, définissez `KARMA_BROWSER` ou passez `--browsers=Firefox` ou `--browsers=ChromeHeadless` à `ng test`, par exemple :
+
+```bash
+npx ng test --watch=false --browsers=ChromeHeadless
+```
+
+Générer la version de production :
+
+```bash
+npm run build
+```
+
+Les fichiers générés sont placés dans `dist/`.
+
+## Structure du projet
+
+```text
+src/
+├── app/
+│   ├── components/       # En-têtes, statistiques et graphiques réutilisables
+│   ├── models/           # Modèles TypeScript des données et statistiques
+│   ├── pages/            # Tableau de bord, fiche pays et page introuvable
+│   ├── services/         # Chargement et calcul des statistiques olympiques
+│   ├── app-routing.module.ts
+│   └── app.module.ts
+├── assets/mock/          # Données olympiques locales
+├── environments/         # Configuration des environnements Angular
+├── index.html
+└── styles.scss
+```
+
+## Captures d'écran
+
+Les captures d'écran desktop et mobile seront ajoutées dans le dossier `screenshots/`.
+
+## Documentation complémentaire
+
+- [Architecture de l'application](ARCHITECTURE.md)
+- [Notes d'architecture et audit](notes-architecture.md)

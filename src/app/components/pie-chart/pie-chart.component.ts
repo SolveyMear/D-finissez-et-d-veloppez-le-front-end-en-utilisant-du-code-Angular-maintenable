@@ -51,7 +51,6 @@ const countryLabels: Plugin<'pie'> = {
 @Component({
   selector: 'app-pie-chart',
   standalone: true,
-  imports: [],
   templateUrl: './pie-chart.component.html',
   styleUrls: ['./pie-chart.component.scss']
 })

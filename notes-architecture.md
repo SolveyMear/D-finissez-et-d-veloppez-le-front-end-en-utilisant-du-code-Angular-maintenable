@@ -263,8 +263,9 @@ flowchart TD
     - **components/header/** : 
         - Pour créer un composant header réutilisable dans toutes les pages du site, à placer dans `app.component.html` au dessus de `<router-outlet></router-outlet>`. 
         - Il affiche le nom de l’appli (« Olympic Games App »), aujourd’hui présent seulement dans home.
-    - **components/page-header/** : 
-        - Affiche le titre de le titre de la page: donc le nom du pays et les statistiques.
+    - **components/page-header/** :
+        - Composant réutilisable déjà utilisé par `home` et `country`.
+        - Reçoit le titre de la page et une liste de statistiques, puis affiche ce titre et les éléments `StatComponent` correspondants.
     - **components/pie-chart/** : 
         - Affiche le camembert des médailles par pays (page `home`).
         - Crée le graphique quand son `<canvas>` existe (`ngAfterViewInit`) et le détruit quand on quitte la page (`ngOnDestroy`). Règle la duplication, la fuite mémoire et la dépendance au timing du canvas.
@@ -288,7 +289,7 @@ flowchart TD
     - La structure ne change pas mais le contenu des différents fichiers sera très différent. 
     - Le HttpClient et les calculs seront supprimés des fichiers `.ts` et ils demanderont les données au service pour les afficher. 
     - `home` utilisera `stat` et `pie-chart` ; `country` utilisera `stat` et `line-chart`.
-    - Le titre propre à chaque page (nom du pays, « Medals per Country ») reste dans la page, car il change d’une page à l’autre.
+    - Chaque page fournit à `PageHeaderComponent` son titre (nom du pays ou « Medals per Country ») et les statistiques à afficher.
 
 - **services/olympic.service.ts** : *Singleton* : une seule instance d’une classe, partagée par toute l’application. 
 

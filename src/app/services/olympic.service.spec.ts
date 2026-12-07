@@ -93,4 +93,44 @@ describe('OlympicService', () => {
       }
     ];
   }
+
+  it('should report a network failure with a user-friendly message', () => {
+    let receivedError: unknown;
+    service.getOlympicStatistics().subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    httpTestingController.expectOne('./assets/mock/olympic.json')
+      .error(new ProgressEvent('error'));
+
+    expect(receivedError instanceof OlympicServiceError).toBeTrue();
+    expect(receivedError).toEqual(jasmine.objectContaining({
+      kind: 'network-error',
+      message: 'Unable to load Olympic data. Please try again later.'
+    }));
+  });
+
+  it('should report a server error without exposing technical details', () => {
+    let receivedError: unknown;
+    service.getCountryStatistics('Italy').subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    httpTestingController.expectOne('./assets/mock/olympic.json')
+      .flush('Server error', { status: 500, statusText: 'Internal Server Error' });
+
+    expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'network-error' }));
+    expect((receivedError as Error).message).not.toContain('500');
+  });
+
+  it('should report invalid data (null response)', () => {
+    let receivedError: unknown;
+    service.getOlympicStatistics().subscribe({
+      error: (error: unknown) => receivedError = error
+    });
+
+    httpTestingController.expectOne('./assets/mock/olympic.json').flush(null);
+
+    expect(receivedError).toEqual(jasmine.objectContaining({ kind: 'empty-data' }));
+  });
 });

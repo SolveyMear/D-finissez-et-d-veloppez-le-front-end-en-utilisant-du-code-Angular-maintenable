@@ -42,6 +42,7 @@ Les composants de page coordonnent l'affichage et la navigation. La page d'accue
 Les composants de `components/` sont spécialisés dans l'affichage :
 
 - `StatComponent` reçoit un libellé et une valeur ;
+- `PageHeaderComponent` reçoit le titre de la page et une liste de statistiques, puis affiche le titre et les `StatComponent` correspondants. Il est utilisé par le tableau de bord et la fiche pays ;
 - `PieChartComponent` reçoit les pays et leurs totaux de médailles. Il émet le pays sélectionné ; la page d'accueil effectue la navigation ;
 - `LineChartComponent` reçoit les années, les médailles et le nom du pays ;
 - `HeaderComponent` affiche le titre commun de l'application.

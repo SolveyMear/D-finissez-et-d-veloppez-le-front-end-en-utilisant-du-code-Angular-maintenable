@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -62,9 +61,8 @@ export class CountryComponent implements OnInit {
   }
 
   private getErrorMessage(error: unknown): string {
-    if (error instanceof OlympicServiceError || error instanceof HttpErrorResponse) {
-      return error.message;
-    }
-    return 'Unable to load Olympic data. Please try again later.';
+    return error instanceof OlympicServiceError
+      ? error.message
+      : 'Unable to load Olympic data. Please try again later.';
   }
 }

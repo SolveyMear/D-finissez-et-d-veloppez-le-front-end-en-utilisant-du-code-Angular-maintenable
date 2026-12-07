@@ -8,7 +8,6 @@ import { StatComponent } from '../stat/stat.component';
   standalone: true,
   imports: [CommonModule, StatComponent],
   templateUrl: './page-header.component.html',
-  styleUrl: './page-header.component.scss'
 })
 export class PageHeaderComponent {
   @Input({ required: true }) title!: string;

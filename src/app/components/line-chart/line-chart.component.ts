@@ -4,7 +4,6 @@ import Chart from 'chart.js/auto';
 @Component({
   selector: 'app-line-chart',
   standalone: true,
-  imports: [],
   templateUrl: './line-chart.component.html',
   styleUrls: ['./line-chart.component.scss']
 })
